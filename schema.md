@@ -25,3 +25,16 @@
 * index on `[:name, :user_id], unique: true`
 * index on `author_id`
 
+## `stats`
+| column name    | data type | details                   |
+|----------------|-----------|---------------------------|
+| `id`             | integer   | not null, primary key     |
+| `distance`       | integer   | not null                  |
+| `elevation_gain` | integer   |                           |
+| `time`           | time      |                           |
+| `user_id`        | integer   | not null, indexed         |
+| `route_id`       | integer   | not null, indexed, unique |
+| `created_at`     | datetime  | not null                  |
+| `updated_at`     | datetime  | not null                  |
+* index on `user_id`
+* index on `route_id, unique: true`
