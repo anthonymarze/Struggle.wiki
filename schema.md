@@ -1,5 +1,4 @@
 ## `users`
-
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
 | `id `             | integer   | not null, primary key     |
@@ -18,23 +17,28 @@
 |-------------|-----------|---------------------------|
 | `id`             | integer   | not null, primary key     |
 | `name`           | string    | not null, indexed         |
-| `type`           | string    | not null, unique          |
 | `distance`       | integer   | not null                  |
-| `elevation_gain` | integer   |                           |
+| `elevation`      | integer   |                           |
 | `author_id`      | integer   | not null, indexed         |
 | `created_at`     | datetime  | not null                  |
 | `updated_at`     | datetime  | not null                  |
 * index on `[:name, :user_id], unique: true`
-* index on `author_id`
+* index on `author_id` which references `users`
 
-## `stats`
-| column name    | data type | details                   |
-|----------------|-----------|---------------------------|
-| `id`             | integer   | not null, primary key     |
-| `time`           | time      |                           |
-| `user_id`        | integer   | not null, indexed         |
-| `route_id`       | integer   | not null, indexed, unique |
-| `created_at`     | datetime  | not null                  |
-| `updated_at`     | datetime  | not null                  |
-* index on `user_id`
-* index on `route_id, unique: true`
+## `workouts`
+| column name | data type | details                   |
+|-------------|-----------|---------------------------|
+| id          | integer   | not null, primary key     |
+| date        | date      | not null, indexed         |
+| type        | string    | not null                  |
+| time        | time      |                           |
+| user_id     | integer   | not null, indexed         |
+| route_id    | integer   | not null, indexed, unique |
+| created_at  | datetime  | not null                  |
+| updated_at  | datetime  | not null                  |
+* index on `date`
+* index on `user_id` which references `user`
+* index on `route_id, unique: true` which references `route`
+* through `route_id` to get `distance` and `elevation`
+
+****Stats are synthesized from a user's workout, and 
