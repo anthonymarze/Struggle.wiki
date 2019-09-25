@@ -1,6 +1,6 @@
 Struggle is a Strava clone which allows you to create and share biking, running, or crawling routes.
 
-## 1. Hosting on Heroku (10/01/2019,)
+## 1. Hosting on Heroku (10/01/2019, 1 day)
 
 ## 2. User + guest creation and login (10/02/2019, 2 days)
 * Users can create accounts or sign in to access the app's features
