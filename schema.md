@@ -41,4 +41,4 @@
 * index on `route_id, unique: true` which references `route`
 * through `route_id` to get `distance` and `elevation`
 
-****Stats are synthesized from a user's workout, and 
+**Stats are queried and synthesized from a user's `workout` data**
