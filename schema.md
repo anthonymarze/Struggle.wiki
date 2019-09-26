@@ -17,8 +17,8 @@
 |-------------|-----------|---------------------------|
 | `id`             | integer   | not null, primary key     |
 | `name`           | string    | not null, indexed         |
-| `distance`       | integer   | not null                  |
-| `elevation`      | integer   |                           |
+| `distance`       | float     | not null                  |
+| `elevation`      | float     |                           |
 | `author_id`      | integer   | not null, indexed         |
 | `created_at`     | datetime  | not null                  |
 | `updated_at`     | datetime  | not null                  |
