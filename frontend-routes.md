@@ -5,7 +5,7 @@ Component organizational structure:
   * `Root`
     * `App`
       * `NavBar`
-      * `**Main**`
+      * **`Main`**
 
 Within the `**Main**` component are the following routes:
 
